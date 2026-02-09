@@ -1,13 +1,11 @@
+import api from '../../lib/axios.Client'
+
 export async function applyNominationClient(formData) {
-  const res = await fetch('/api/nominations/apply', {
-    method: 'POST',
-    body: formData,
-  })
+  const res = await api.post(
+    '/nominations/apply',
+    formData
+    // ❗ Do NOT set Content-Type manually
+  )
 
-  if (!res.ok) {
-    const data = await res.json()
-    throw new Error(data.message)
-  }
-
-  return res.json()
+  return res.data
 }

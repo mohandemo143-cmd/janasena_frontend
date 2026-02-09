@@ -24,7 +24,6 @@ export default function DashboardOverview() {
             electionStatus={profile.election_status}
           />
         )}
-
       {!elections
         ? <LiveElectionsShimmer />
         : <LiveElections elections={elections} />}

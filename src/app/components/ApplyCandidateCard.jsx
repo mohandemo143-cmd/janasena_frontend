@@ -4,11 +4,9 @@ import ApplyPopup from './ApplyPopup'
 
 export default function ApplyCandidateCard({ elections, electionStatus }) {
   const [open, setOpen] = useState(false)
-
   const nominationOpen = elections.some(
     e => e.status === 'nomination_open'
   )
-
   const isDisabled = !electionStatus || !nominationOpen
 
   return (

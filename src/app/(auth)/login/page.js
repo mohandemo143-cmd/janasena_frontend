@@ -36,28 +36,31 @@ export default function LoginPage() {
   };
 
   // VERIFY OTP
-  const verifyOtp = async (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+ const verifyOtp = async (e) => {
+  e.preventDefault();
+  setError("");
+  setLoading(true);
 
-    try {
-      await axios.post("/api/auth/verify-otp", {
-        identifier,
-        otp,
-      });
-      router.replace("/dashboard");
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          err.response?.data?.detail?.[0]?.msg ||
-          "Invalid OTP"
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const res = await axios.post("/api/auth/verify-otp", {
+      identifier,
+      otp,
+    });
 
+    // ✅ Store token in localStorage
+    localStorage.setItem("access_token", res.data.access_token);
+
+    router.replace("/dashboard");
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+        err.response?.data?.detail?.[0]?.msg ||
+        "Invalid OTP"
+    );
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="w-full max-w-md text-center">

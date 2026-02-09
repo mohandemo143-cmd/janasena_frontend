@@ -1,18 +1,6 @@
-export async function castVoteClient(payload) {
-  const res = await fetch('/api/vote/cast', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  })
+import api from '../../lib/axios.Client'
 
-  if (!res.ok) {
-    const data = await res.json()
-    throw new Error(
-      data.message || 'Failed to cast vote'
-    )
-  }
-
-  return res.json()
+export async function castVote(payload) {
+  const res = await api.post('/votes/cast', payload)
+  return res.data
 }

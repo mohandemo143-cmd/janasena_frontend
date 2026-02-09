@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useParams } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { useElectionCandidates } from '@/hooks/elections/useElectionCandidates'
-import { castVoteClient } from '@/lib/casteVote/casteVote.client'
+import { castVote} from '../../../../lib/casteVote/casteVote.client'
 
 export default function CastVotePage() {
   const params = useParams()
@@ -39,24 +39,26 @@ export default function CastVotePage() {
     c => c.id === selectedId
   )
 
-  async function handleSubmit() {
-    if (!selectedId) return
+ async function handleSubmit() {
+  if (!selectedId || submitting) return
 
-    try {
-      setSubmitting(true)
+  try {
+    setSubmitting(true)
 
-      await castVoteClient({
-        election_id: electionId,   // ✅ from URL
-        candidate_id: selectedId,  // ✅ from selection
-      })
+    await castVote({
+      election_id: electionId,
+      candidate_id: selectedId,
+    })
 
-      setSuccess(true)
-    } catch (err) {
-      alert(err.message || 'Vote failed')
-    } finally {
-      setSubmitting(false)
-    }
+    setSuccess(true)
+  } catch (err) {
+    console.error(err)
+    alert(err?.response?.data?.message || 'Vote failed')
+  } finally {
+    setSubmitting(false)
   }
+}
+
 
   return (
     <div className="max-w-md mx-auto p-4 space-y-6">

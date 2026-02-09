@@ -5,10 +5,11 @@ import { fetchProfileData } from '@/lib/profile/profile.client'
 import { mapProfile } from '../../utils/mapProfileCard'
 
 export function useProfile() {
+  
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  
+
   useEffect(() => {
     async function load() {
       try {

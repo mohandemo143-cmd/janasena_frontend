@@ -1,14 +1,10 @@
+import api from '../../lib/axios.Client';
+import { API_ROUTES } from '@/app/constants/apiRoutes'
+
 export async function fetchElectionCandidates(electionId) {
-  const res = await fetch(
-    `/api/elections/${electionId}/candidates`
+  const res = await api.get(
+    API_ROUTES.elections.candidates(electionId)
   )
 
-  if (!res.ok) {
-    const data = await res.json()
-    throw new Error(
-      data.message || 'Failed to fetch candidates'
-    )
-  }
-
-  return res.json()
+  return res.data
 }

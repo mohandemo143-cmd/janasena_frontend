@@ -1,13 +1,9 @@
+
+import { API_ROUTES } from '@/app/constants/apiRoutes'
+import api from '../../lib/axios.Client'
 export async function fetchProfileData() {
-  const res = await fetch('/api/profile')
-
-  if (!res.ok) {
-    const data = await res.json()
-    throw {
-      message: data.message || 'Failed to fetch profile',
-      status: res.status,
-    }
-  }
-
-  return res.json()
+  debugger
+  const res = await api.get(API_ROUTES.profile.me)
+  console.log(res,"------");
+  return res.data
 }
