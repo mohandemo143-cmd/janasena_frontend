@@ -4,55 +4,75 @@
    Root Theme Variables
 ================================ */
 :root {
+  /* Backgrounds */
   --color-background: #fafafa;
 
+  /* Brand Reds */
   --color-primary-red: #791515;
   --color-secondary-red: #931f1f;
   --color-hover-red: #ad1f1f;
   --color-text-red: #bf4040;
 
+  /* Text */
   --color-heading: #1f1f1f;
   --color-paragraph: #666666;
-  --color-border:#e0e0e0;
-  
+
+  /* Borders */
+  --color-border: #e0e0e0;
 }
 
 /* ===============================
    Tailwind Theme Mapping
-   (THIS is what @theme inline is for)
 ================================ */
 @theme inline {
+  /* Background */
   --color-background: var(--color-background);
 
+  /* Brand */
   --color-primary-red: var(--color-primary-red);
   --color-secondary-red: var(--color-secondary-red);
   --color-hover-red: var(--color-hover-red);
   --color-text-red: var(--color-text-red);
 
+  /* Text */
   --color-heading: var(--color-heading);
   --color-paragraph: var(--color-paragraph);
+
+  /* Border */
+  --color-border: var(--color-border);
 }
+
+/* ===============================
+   Base Element Defaults
+================================ */
 @layer base {
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-paragraph);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-heading);
+  }
+
+  p {
+    color: var(--color-paragraph);
+  }
+
   *, ::before, ::after {
     border-color: var(--color-border);
   }
 }
+
 /* ===============================
-   Dark Mode (Optional)
+   Dark Mode
 ================================ */
 @media (prefers-color-scheme: dark) {
   :root {
     --color-background: #0f0f0f;
     --color-heading: #ffffff;
     --color-paragraph: #cfcfcf;
+    --color-border: #2a2a2a;
   }
-}
-
-/* ===============================
-   Base Styles
-================================ */
-body {
-  background-color: var(--color-background);
-  color: var(--color-paragraph);
-  font-family: Arial, Helvetica, sans-serif;
 }

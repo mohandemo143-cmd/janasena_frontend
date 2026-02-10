@@ -1,44 +1,37 @@
 'use client'
 
-import { Bell } from 'lucide-react'
+import Image from 'next/image'
 
 export default function Header() {
   return (
-    <>
-      {/* ================= DESKTOP HEADER ================= */}
-      <header className="hidden lg:flex sticky top-0 z-30 h-16 w-full items-center justify-between bg-white border-b border-gray-200 px-6">
-        <h1 className="text-lg font-semibold text-red-700">
-          JANASENA PARTY
-        </h1>
+    <header className="sticky top-0 z-30 h-17 w-full bg-white border-b relative flex items-center justify-center">
 
-        <NotificationBell />
-      </header>
+      {/* Left Logo */}
+      <div className="absolute left-5 w-12 h-17 flex items-center justify-center rounded-full bg-white">
+        <Image
+          src="/resized image.jpg"
+          alt="Left Logo"
+          fill
+          className="object-contain p-1.5"
+          priority
+        />
+      </div>
 
-      {/* ================= MOBILE HEADER ================= */}
-      <header className="lg:hidden sticky top-0 z-30 h-14 w-full flex items-center justify-between bg-white border-b border-gray-200 px-4">
-        <h1 className="text-base font-semibold text-red-700">
-          JANASENA PARTY
-        </h1>
+      {/* Center Title */}
+      <h1 className="text-lg font-semibold text-red-700">
+        Janasena Party
+      </h1>
 
-        <NotificationBell />
-      </header>
-    </>
-  )
-}
+      {/* Right Logo */}
+      <div className="absolute right-5 w-17 h-17 flex items-center justify-center rounded-full bg-white">
+        <Image
+          src="/Jana Sena Logo.jpg"
+          alt="Right Logo"
+          fill
+          className="object-contain scale-95 translate-x-[1px]"
+        />
+      </div>
 
-/* ---------- Reusable Bell ---------- */
-
-function NotificationBell() {
-  return (
-    <div className="relative">
-      <button
-        className="p-2 rounded-full hover:bg-gray-100 transition"
-        aria-label="Notifications"
-      >
-        <Bell className="h-5 w-5 text-gray-700" />
-      </button>
-
-      <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-600" />
-    </div>
+    </header>
   )
 }

@@ -11,24 +11,36 @@ export default function ProfileCard({ profile }) {
     .toUpperCase()
 
   return (
-    <div className="bg-white border rounded-xl p-4 sm:p-6 flex flex-col sm:flex-row gap-4">
-      <div className="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-semibold">
+    <div className="bg-white border rounded-xl p-4 flex gap-4 w-full overflow-hidden">
+      
+      {/* Avatar */}
+      <div className="w-12 h-12 shrink-0 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-semibold">
         {initials || 'U'}
       </div>
-      <div>
-        <h2 className="font-semibold text-gray-900">
+
+      {/* Content */}
+      <div className="flex-1 min-w-0">
+        <h2 className="font-semibold text-gray-900 text-sm">
           {profile.name}
         </h2>
 
-        <p className="text-sm text-gray-500 flex items-center gap-1">
-          <MapPin size={14} />
-          {profile.constituency.ward}, {profile.constituency.mandal}, {profile.village}
+        <p className="mt-1 text-sm text-gray-500 flex items-start gap-1">
+          <MapPin size={14} className="mt-0.5 shrink-0" />
+
+          <span
+            className="
+              break-all
+              whitespace-normal
+              overflow-hidden
+            "
+          >
+             {profile.constituency.ward},{profile.village},{profile.constituency.mandal},{profile.constituency.mandal}
+          </span>
         </p>
 
-        <span className="inline-block mt-2 text-xs px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">
-          Party Member
-        </span>
+        
       </div>
+
     </div>
   )
 }

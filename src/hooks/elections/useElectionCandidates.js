@@ -23,6 +23,8 @@ export function useElectionCandidates(electionId) {
           title: data.title,
           status: data.status,
           level: data.election_level,
+          election_start:data.voting_start,
+          election_end:data.voting_end,
         })
 
         setCandidates(

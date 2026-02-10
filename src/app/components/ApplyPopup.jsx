@@ -26,7 +26,6 @@ export default function ApplyPopup({ elections, onClose }) {
       formData.append('profile_photo', photo)
 
       await applyNominationClient(formData)
-
       onClose()
     } catch (err) {
       setError(err.message)
@@ -36,9 +35,18 @@ export default function ApplyPopup({ elections, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-      <div className="bg-white w-full max-w-md rounded-xl p-6 space-y-4">
-        <h2 className="text-lg font-semibold">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-3">
+      <div
+        className="
+          bg-white w-full
+          max-w-sm
+          rounded-xl
+          p-4
+          space-y-3
+        "
+      >
+        {/* Title */}
+        <h2 className="text-base font-semibold text-gray-900">
           Apply for Nomination
         </h2>
 
@@ -46,7 +54,7 @@ export default function ApplyPopup({ elections, onClose }) {
         <select
           value={selectedElectionId}
           onChange={e => setSelectedElectionId(e.target.value)}
-          className="w-full border rounded-lg p-2 text-sm"
+          className="w-full border rounded-lg px-3 py-2 text-sm"
         >
           <option value="">Select Election</option>
 
@@ -57,9 +65,7 @@ export default function ApplyPopup({ elections, onClose }) {
               disabled={e.status !== 'nomination_open'}
             >
               {e.title}
-              {e.status !== 'nomination_open'
-                ? ' (Not open)'
-                : ''}
+              {e.status !== 'nomination_open' ? ' (Not open)' : ''}
             </option>
           ))}
         </select>
@@ -69,7 +75,8 @@ export default function ApplyPopup({ elections, onClose }) {
           placeholder="Your bio"
           value={bio}
           onChange={e => setBio(e.target.value)}
-          className="w-full border rounded-lg p-2 text-sm"
+          rows={3}
+          className="w-full border rounded-lg px-3 py-2 text-sm resize-none"
         />
 
         {/* PHOTO */}
@@ -77,17 +84,18 @@ export default function ApplyPopup({ elections, onClose }) {
           type="file"
           accept="image/*"
           onChange={e => setPhoto(e.target.files[0])}
-          className="text-sm"
+          className="text-xs"
         />
 
         {error && (
-          <p className="text-sm text-red-600">{error}</p>
+          <p className="text-xs text-red-600">{error}</p>
         )}
 
-        <div className="flex justify-end gap-3 pt-2">
+        {/* ACTIONS */}
+        <div className="flex justify-end gap-2 pt-1">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm border rounded-lg"
+            className="px-3 py-1.5 text-sm border rounded-lg"
           >
             Cancel
           </button>
@@ -95,7 +103,7 @@ export default function ApplyPopup({ elections, onClose }) {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="px-4 py-2 text-sm bg-red-600 text-white rounded-lg"
+            className="px-4 py-1.5 text-sm bg-red-600 text-white rounded-lg"
           >
             {loading ? 'Submitting…' : 'Submit'}
           </button>

@@ -1,32 +1,41 @@
+import Image from 'next/image'
 import ProfileCard from './ProfileCard'
-import ApplyCandidateCard from './ApplyCandidateCard'
-import LiveElections from './LiveElections'
- import { useProfile } from '../../hooks/profile/useProfile';
- import {useActiveElections} from '../../hooks/elections/useActiveElections'
- import { ElectionCardShimmer } from './shimmers/ElectionCardShimmer';
- import { LiveElectionsShimmer } from './shimmers/LiveElectionsShimmer';
- import { ApplyCandidateCardShimmer } from './shimmers/ApplyCandidateCardShimmer';
- import { ProfileCardShimmer } from './shimmers/ProfileCardShimmer';
+import ConstituencyInfoCard from './ConstituencyInfoCard'
+import DashboardActionCards from '@/actions/DashboardActionCards'
+import WinnersTickerCard from './results/WinnersTickerCard'
+
+import { useProfile } from '../../hooks/profile/useProfile'
+
 export default function DashboardOverview() {
   const { profile } = useProfile()
-  const { elections } = useActiveElections()
-  return (
-    <div className="space-y-6">
-      {!profile
-        ? <ProfileCardShimmer />
-        : <ProfileCard profile={profile} />}
 
-      {!elections || !profile
-        ? <ApplyCandidateCardShimmer />
-        : (
-          <ApplyCandidateCard
-            elections={elections}
-            electionStatus={profile.election_status}
-          />
-        )}
-      {!elections
-        ? <LiveElectionsShimmer />
-        : <LiveElections elections={elections} />}
+  const winners = [
+    { name: 'Ravi Kumar', constituency: 'Narsapuram' },
+  ]
+
+  return (
+    <div className="space-y-3">
+
+      {/* Profile */}
+      {profile && <ProfileCard profile={profile} />}
+
+      {/* Actions */}
+      {profile && <DashboardActionCards />}
+
+      {/* Winners ticker */}
+      
+
+      {/* Bottom Logo */}
+      <div className="flex justify-center pt-6 pb-2">
+        <Image
+          src="/47329.jpg"
+          alt="Party Logo"
+          width={80}
+          height={80}
+          className="opacity-80"
+        />
+      </div>
+
     </div>
   )
 }

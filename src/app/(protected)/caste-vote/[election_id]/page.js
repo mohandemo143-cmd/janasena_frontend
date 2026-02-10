@@ -3,13 +3,15 @@
 import { useState } from 'react'
 import { useParams } from 'next/navigation'
 import { Check } from 'lucide-react'
+
 import { useElectionCandidates } from '@/hooks/elections/useElectionCandidates'
-import { castVote} from '../../../../lib/casteVote/casteVote.client'
+import { castVote } from '../../../../lib/casteVote/casteVote.client'
+import ElectionInfoCard from '@/app/components/election_timer/ElectionInfoCard'
 
 export default function CastVotePage() {
   const params = useParams()
 
-  // ✅ MUST match folder name [election_id]
+  // must match folder name [election_id]
   const electionId = Number(params.election_id)
 
   const {
@@ -24,12 +26,12 @@ export default function CastVotePage() {
   const [success, setSuccess] = useState(false)
 
   if (loading) {
-    return <div className="p-6">Loading…</div>
+    return <div className="p-4 text-sm">Loading election…</div>
   }
 
   if (error) {
     return (
-      <div className="p-6 text-red-500">
+      <div className="p-4 text-sm text-red-600">
         Failed to load candidates
       </div>
     )
@@ -39,49 +41,39 @@ export default function CastVotePage() {
     c => c.id === selectedId
   )
 
- async function handleSubmit() {
-  if (!selectedId || submitting) return
+  async function handleSubmit() {
+    if (!selectedId || submitting) return
 
-  try {
-    setSubmitting(true)
+    try {
+      setSubmitting(true)
 
-    await castVote({
-      election_id: electionId,
-      candidate_id: selectedId,
-    })
+      await castVote({
+        election_id: electionId,
+        candidate_id: selectedId,
+      })
 
-    setSuccess(true)
-  } catch (err) {
-    console.error(err)
-    alert(err?.response?.data?.message || 'Vote failed')
-  } finally {
-    setSubmitting(false)
+      setSuccess(true)
+    } catch (err) {
+      console.error(err)
+      alert(err?.response?.data?.message || 'Vote failed')
+    } finally {
+      setSubmitting(false)
+    }
   }
-}
-
 
   return (
-    <div className="max-w-md mx-auto p-4 space-y-6">
-      {/* Election Header */}
-      <div className="bg-white rounded-xl p-4 shadow">
-        <h1 className="text-lg font-semibold">
-          {election.title}
-        </h1>
+    <div className="max-w-md mx-auto p-4 space-y-5">
 
-        <div className="flex gap-2 mt-2">
-          <span className="text-xs px-2 py-1 rounded-full bg-gray-100">
-            {election.level}
-          </span>
-          <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700">
-            {election.status}
-          </span>
-        </div>
-      </div>
+      {/* Election Header with Timer */}
+      {election && <ElectionInfoCard election={election} />}
 
-      <p className="font-medium">Select a Candidate</p>
+      {/* Section Title */}
+      <p className="font-medium text-gray-800">
+        Select a Candidate
+      </p>
 
-      {/* Candidates */}
-      <div className="space-y-4">
+      {/* Candidates List */}
+      <div className="space-y-3">
         {candidates.map(candidate => {
           const isSelected = candidate.id === selectedId
 
@@ -90,8 +82,8 @@ export default function CastVotePage() {
               key={candidate.id}
               onClick={() => setSelectedId(candidate.id)}
               className={`
-                relative cursor-pointer rounded-xl border p-4 flex gap-4
-                transition-all
+                relative cursor-pointer rounded-xl border p-4
+                flex gap-3 transition
                 ${
                   isSelected
                     ? 'border-red-600 bg-red-50'
@@ -99,26 +91,29 @@ export default function CastVotePage() {
                 }
               `}
             >
+              {/* Candidate Photo */}
               <img
                 src={candidate.photo}
                 alt={candidate.name}
-                className="w-14 h-14 rounded-full object-cover"
+                className="w-12 h-12 rounded-full object-cover shrink-0"
               />
 
-              <div className="flex-1">
-                <p className="font-semibold">
+              {/* Candidate Info */}
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-gray-900">
                   {candidate.name}
                 </p>
 
-                <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-gray-100">
+                <span className="inline-block mt-1 text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
                   Ward
                 </span>
 
-                <p className="text-sm text-gray-600 mt-2">
-                  {candidate.bio || 'No bio'}
+                <p className="text-sm text-gray-600 mt-2 line-clamp-2">
+                  {candidate.bio || 'No bio available'}
                 </p>
               </div>
 
+              {/* Selected Indicator */}
               {isSelected && (
                 <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-red-600 flex items-center justify-center">
                   <Check className="w-4 h-4 text-white" />
@@ -129,7 +124,7 @@ export default function CastVotePage() {
         })}
       </div>
 
-      {/* Submit Vote */}
+      {/* Submit Vote Button */}
       <button
         disabled={!selectedId || submitting || success}
         onClick={handleSubmit}
